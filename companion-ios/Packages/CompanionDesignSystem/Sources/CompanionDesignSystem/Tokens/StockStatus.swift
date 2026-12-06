@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The stock state of a pantry item. Each state has a system colour, an SF Symbol and a word,
 /// so colour is never the only signal.
-enum StockStatus: CaseIterable, Sendable {
+public enum StockStatus: CaseIterable, Sendable {
     /// Enough in stock: green.
     case have
     /// Running low: yellow.
@@ -11,7 +11,7 @@ enum StockStatus: CaseIterable, Sendable {
     case out
 
     /// The system colour for this state.
-    var color: Color {
+    public var color: Color {
         switch self {
         case .have: return .green
         case .low: return .yellow
@@ -20,7 +20,7 @@ enum StockStatus: CaseIterable, Sendable {
     }
 
     /// The SF Symbol name shown with this state.
-    var symbolName: String {
+    public var symbolName: String {
         switch self {
         case .have: return "checkmark.circle.fill"
         case .low: return "exclamationmark.triangle.fill"
@@ -29,7 +29,7 @@ enum StockStatus: CaseIterable, Sendable {
     }
 
     /// The word shown with this state.
-    var word: String {
+    public var word: String {
         switch self {
         case .have: return "Have"
         case .low: return "Low"

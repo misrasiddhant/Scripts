@@ -1,18 +1,31 @@
 import SwiftUI
 
 /// One colour in the four appearances the app supports: light, dark, and each with Increase Contrast.
-struct ColorVariants: Equatable, Sendable {
+public struct ColorVariants: Equatable, Sendable {
     /// The colour in light appearance.
-    let light: ColorSpec
+    public let light: ColorSpec
     /// The colour in dark appearance.
-    let dark: ColorSpec
+    public let dark: ColorSpec
     /// The colour in light appearance with Increase Contrast on.
-    let increasedContrastLight: ColorSpec
+    public let increasedContrastLight: ColorSpec
     /// The colour in dark appearance with Increase Contrast on.
-    let increasedContrastDark: ColorSpec
+    public let increasedContrastDark: ColorSpec
+
+    /// Creates the four appearance variants of one colour.
+    public init(
+        light: ColorSpec,
+        dark: ColorSpec,
+        increasedContrastLight: ColorSpec,
+        increasedContrastDark: ColorSpec
+    ) {
+        self.light = light
+        self.dark = dark
+        self.increasedContrastLight = increasedContrastLight
+        self.increasedContrastDark = increasedContrastDark
+    }
 
     /// Returns the spec for one appearance.
-    func spec(darkAppearance: Bool, increasedContrast: Bool) -> ColorSpec {
+    public func spec(darkAppearance: Bool, increasedContrast: Bool) -> ColorSpec {
         switch (darkAppearance, increasedContrast) {
         case (false, false): return light
         case (true, false): return dark
@@ -22,8 +35,7 @@ struct ColorVariants: Equatable, Sendable {
     }
 
     /// A SwiftUI colour that resolves to the matching spec whenever the appearance changes.
-    @MainActor
-    func color() -> Color {
+    public func color() -> Color {
         #if canImport(UIKit)
         let uiColor = UIColor(dynamicProvider: { traits in
             let spec = self.spec(

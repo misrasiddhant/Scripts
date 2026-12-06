@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A role in the type scale, mapped to a Dynamic Type text style. Fixed point sizes are never used.
-enum TextStyleToken: CaseIterable, Sendable {
+public enum TextStyleToken: CaseIterable, Sendable {
     /// Screen titles, Large Title.
     case screenTitle
     /// Dish name, Title 3.
@@ -18,7 +18,7 @@ enum TextStyleToken: CaseIterable, Sendable {
     case macroLabel
 
     /// The Dynamic Type style this role uses.
-    var textStyle: Font.TextStyle {
+    public var textStyle: Font.TextStyle {
         switch self {
         case .screenTitle: return .largeTitle
         case .dishName: return .title3
@@ -31,7 +31,7 @@ enum TextStyleToken: CaseIterable, Sendable {
     }
 
     /// The system font for this role, scaled by Dynamic Type.
-    var font: Font {
+    public var font: Font {
         Font.system(textStyle)
     }
 }

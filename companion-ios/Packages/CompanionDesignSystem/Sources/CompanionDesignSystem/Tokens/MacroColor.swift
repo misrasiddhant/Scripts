@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The three macro colours, used only for the macro ring and bars. Each is a system colour.
-enum MacroColor: CaseIterable, Sendable {
+public enum MacroColor: CaseIterable, Sendable {
     /// Protein, system teal.
     case protein
     /// Carbohydrates, system indigo.
@@ -10,7 +10,7 @@ enum MacroColor: CaseIterable, Sendable {
     case fat
 
     /// The system colour for this macro.
-    var color: Color {
+    public var color: Color {
         switch self {
         case .protein: return .teal
         case .carbohydrates: return .indigo
