@@ -62,7 +62,7 @@ Only rewrite branches that belong to your own stack. If a branch has commits you
 
 ## Database schema
 
-Each feature adds its own schema step (`V2_Todos`, `V3_Inbox`, and so on) in its own persistence folder. The migration plan lists steps in merge order. If two parallel stacks both add a step, whichever merges second renumbers its step when it rebases.
+Each feature adds its own schema step (`V2_Todos`, `V3_Inbox`, and so on) in its own persistence folder. The migration plan (`Kitchen/Schema/CompanionMigrationPlan.swift`, created by FND4) lists steps in merge order. It is the one shared file in the project: the modules that add a schema step (TDO0, INB1, RUL0, AGT0) may each append one line to it, and their boundaries include it. If two parallel stacks both add a step, whichever merges second renumbers its step when it rebases.
 
 ## Definition of done for every PR
 

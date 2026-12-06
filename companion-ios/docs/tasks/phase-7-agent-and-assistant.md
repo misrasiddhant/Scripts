@@ -32,6 +32,9 @@ Branch `stack/7A/01-agt0-agent-domain-and-persistence`, base `master`.
 **Boundary** (the PR may change only these paths)
 - `Packages/AgentFeature/Sources/AgentFeature/Domain/**`
 - `Packages/AgentFeature/Tests/AgentFeatureTests/Domain/**`
+- `Packages/CompanionPersistence/Sources/CompanionPersistence/Agent/**`
+- `Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Agent/**`
+- `Packages/CompanionPersistence/Sources/CompanionPersistence/Kitchen/Schema/CompanionMigrationPlan.swift`
 
 ### AGT1 — Agent policy and approval gates
 

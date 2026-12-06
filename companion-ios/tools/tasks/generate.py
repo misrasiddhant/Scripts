@@ -71,7 +71,7 @@ def validate():
     seen = {}
     for m in plan.MODULES:
         for p in m["paths"]:
-            if p in seen and p != "docs/release/**":
+            if p in seen and p != "docs/release/**" and p not in plan.SHARED_PATHS:
                 errors.append(f'path {p} claimed by {seen[p]} and {m["id"]}')
             seen[p] = m["id"]
     return errors, owned

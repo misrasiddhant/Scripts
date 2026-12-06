@@ -52,6 +52,12 @@ STACKS = {
 }
 
 
+# One file that every module adding a SwiftData schema step must append to (Swift cannot register schema
+# versions any other way). Only these modules may touch it; the boundary check treats it as theirs.
+MIGRATION_PLAN = "Packages/CompanionPersistence/Sources/CompanionPersistence/Kitchen/Schema/CompanionMigrationPlan.swift"
+SHARED_PATHS = {MIGRATION_PLAN}
+
+
 def mod(id, title, stack, cx, deps, pkg, area, scope, out, done, scen=(), paths=None):
     """One module = one PR. `paths` overrides the default folder boundary."""
     if paths is None:
@@ -255,7 +261,8 @@ MODULES = [
         ["Screens (TDO2)", "Agent behaviour (AGT0)"],
         ["Ticked to-dos move to Completed the next day", "Schema migration test"], ["T5"],
         paths=["Packages/TodosFeature/Sources/TodosFeature/Domain/**", "Packages/TodosFeature/Tests/TodosFeatureTests/Domain/**",
-               "Packages/CompanionPersistence/Sources/CompanionPersistence/Todos/**", "Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Todos/**"]),
+               "Packages/CompanionPersistence/Sources/CompanionPersistence/Todos/**", "Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Todos/**", MIGRATION_PLAN]),
+
     mod("TDO1", "Due-date notifications", "3A", "S", ["TDO0"], "TodosFeature", "Notifications",
         ["Schedule a 9 am notification on the due date; reschedule on edit; cancel on completion",
          "Permission requested in context on first dated to-do"],
@@ -342,7 +349,8 @@ MODULES = [
         ["Fetching, classifying, UI"],
         ["Sign out leaves no Gmail-derived items"], ["X1"],
         paths=["Packages/InboxFeature/Sources/InboxFeature/Domain/**", "Packages/InboxFeature/Tests/InboxFeatureTests/Domain/**",
-               "Packages/CompanionPersistence/Sources/CompanionPersistence/Inbox/**", "Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Inbox/**"]),
+               "Packages/CompanionPersistence/Sources/CompanionPersistence/Inbox/**", "Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Inbox/**", MIGRATION_PLAN]),
+
     mod("INB2", "Gmail provider", "5A", "L", ["INT0", "FND3"], "CompanionAdapters", "Gmail",
         ["MailProvider protocol and GmailMailProvider: OAuth, read-only plus compose scope, fetch since last check",
          "Message metadata includes List-Unsubscribe header and category labels",
@@ -414,7 +422,10 @@ MODULES = [
          "Plugs into the triage Rules step: a matching rule decides and the model is skipped",
          "SwiftData schema step"],
         ["Screens (RUL1)"],
-        ["Rule and model disagree: the rule wins"], ["U3"]),
+        ["Rule and model disagree: the rule wins"], ["U3"],
+        paths=["Packages/RulesFeature/Sources/RulesFeature/Engine/**", "Packages/RulesFeature/Tests/RulesFeatureTests/Engine/**",
+               "Packages/CompanionPersistence/Sources/CompanionPersistence/Rules/**",
+               "Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Rules/**", MIGRATION_PLAN]),
     mod("RUL1", "Rules screens and RuleSentence", "6A", "M", ["RUL0", "FND6"], "RulesFeature", "Screens",
         ["RuleSentence component with tappable token chips that always read as correct English",
          "Rules list and editor; sender settings (ignore, always review, automatic)"],
@@ -438,7 +449,10 @@ MODULES = [
          "Hard stop at 20 steps; a resumed run continues the same record and never repeats a finished step",
          "SwiftData schema step"],
         ["Running (AGT2)", "Tools"],
-        ["State machine property tests", "Sensitive values never reach SwiftData"], ["G4", "G5"]),
+        ["State machine property tests", "Sensitive values never reach SwiftData"], ["G4", "G5"],
+        paths=["Packages/AgentFeature/Sources/AgentFeature/Domain/**", "Packages/AgentFeature/Tests/AgentFeatureTests/Domain/**",
+               "Packages/CompanionPersistence/Sources/CompanionPersistence/Agent/**",
+               "Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Agent/**", MIGRATION_PLAN]),
     mod("AGT1", "Agent policy and approval gates", "7A", "XL", ["AGT0"], "AgentFeature", "Policy",
         ["Capability allow-list: read, draft, suggest, add groceries, change the plan, prepare answers",
          "Hard denials: send, submit forms, accept or decline invites, pay, enter card or bank details, use unsaved personal details",

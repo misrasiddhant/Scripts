@@ -33,6 +33,7 @@ Branch `stack/3A/01-tdo0-to-do-domain-and-persistence`, base `master`.
 - `Packages/TodosFeature/Tests/TodosFeatureTests/Domain/**`
 - `Packages/CompanionPersistence/Sources/CompanionPersistence/Todos/**`
 - `Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Todos/**`
+- `Packages/CompanionPersistence/Sources/CompanionPersistence/Kitchen/Schema/CompanionMigrationPlan.swift`
 
 ### TDO1 — Due-date notifications
 

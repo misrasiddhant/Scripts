@@ -32,6 +32,7 @@ Branch `stack/5A/01-inb1-inbox-domain-and-persistence`, base `master`.
 - `Packages/InboxFeature/Tests/InboxFeatureTests/Domain/**`
 - `Packages/CompanionPersistence/Sources/CompanionPersistence/Inbox/**`
 - `Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Inbox/**`
+- `Packages/CompanionPersistence/Sources/CompanionPersistence/Kitchen/Schema/CompanionMigrationPlan.swift`
 
 ### INB2 — Gmail provider
 

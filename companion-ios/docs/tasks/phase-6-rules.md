@@ -29,6 +29,9 @@ Branch `stack/6A/01-rul0-rules-engine`, base `master`.
 **Boundary** (the PR may change only these paths)
 - `Packages/RulesFeature/Sources/RulesFeature/Engine/**`
 - `Packages/RulesFeature/Tests/RulesFeatureTests/Engine/**`
+- `Packages/CompanionPersistence/Sources/CompanionPersistence/Rules/**`
+- `Packages/CompanionPersistence/Tests/CompanionPersistenceTests/Rules/**`
+- `Packages/CompanionPersistence/Sources/CompanionPersistence/Kitchen/Schema/CompanionMigrationPlan.swift`
 
 ### RUL1 — Rules screens and RuleSentence
 
