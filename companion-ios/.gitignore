@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Real email fixtures must never be committed
+Fixtures/Real/
+*.fixture.local
