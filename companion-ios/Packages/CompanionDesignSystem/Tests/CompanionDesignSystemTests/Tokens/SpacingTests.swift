@@ -31,4 +31,5 @@ func touchAndRowSizesAreAtLeastFortyFour() {
     #expect(Sizing.listRowMinimumHeight >= 44)
     #expect(Sizing.floatingAddButtonDiameter == 56)
     #expect(Sizing.readableTextWidthMaximum == 672)
+    #expect(Sizing.emptyStateSymbolSize == 48)
 }

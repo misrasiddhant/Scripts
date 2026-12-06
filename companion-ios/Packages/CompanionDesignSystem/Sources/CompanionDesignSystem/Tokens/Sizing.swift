@@ -14,6 +14,8 @@ public enum Sizing {
     public static let touchTargetMinimum: CGFloat = 44
     /// 56 pt, the diameter of the floating Add button.
     public static let floatingAddButtonDiameter: CGFloat = 56
+    /// 48 pt, the size of the SF Symbol in an empty state.
+    public static let emptyStateSymbolSize: CGFloat = 48
     /// 16 pt, the inset of sheet content.
     public static let sheetContentInset: CGFloat = Spacing.m
     /// 672 pt, the widest readable text column on Mac and iPad.
