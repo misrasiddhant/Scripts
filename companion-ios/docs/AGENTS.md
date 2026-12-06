@@ -8,10 +8,10 @@ Each module is given to one agent, chosen by the module's complexity. The comple
 |---|---|---|---|---|
 | S | Haiku 5.5 (`claude-haiku-5-5`) | low | Sonnet | Scaffold, tokens, a notification, one intent file |
 | M | Sonnet 5.5 (`claude-sonnet-5-5`) | medium | Opus | Domain rules with a clear spec, screens built from the design system, one adapter |
-| L | Opus 5.5 (`claude-opus-5-5`) | high | Fable | Ledger and sync logic, OAuth providers, persistence, anything with framework quirks |
-| XL | Fable 5.2 (`claude-fable-5-2`) | high | Fable plus a human | Code where one defect leaks data off the phone or acts in your name |
+| L | Opus 5.5 (`claude-opus-5-5`) | high | Opus, in a fresh session | Ledger and sync logic, OAuth providers, persistence, anything with framework quirks |
+| XL | Opus 5.5 (`claude-opus-5-5`) | max | Two independent Opus reviews plus a human | Code where one defect leaks data off the phone or acts in your name |
 
-The model names assume Fable is the most capable tier, then Opus, Sonnet and Haiku. If that order is wrong, edit `AGENTS` in `modules.py`.
+Fable is not used. Opus is the top tier; XL differs from L by maximum effort and stricter review, not by model. Edit `AGENTS` in `modules.py` to change any of this.
 
 ## How complexity is scored
 

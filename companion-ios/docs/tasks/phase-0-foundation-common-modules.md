@@ -118,7 +118,7 @@ Branch `stack/0A/04-fnd3-test-support-clock-and-reminders-port`, base `stack/0A/
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 0A (PR 5 of 5) | L | `opus` (claude-opus-5-5, effort high) | fable | FND2 |
+| 0A (PR 5 of 5) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | FND2 |
 
 Branch `stack/0A/05-fnd4-persistence-swiftdata-schema-and-cloudki`, base `stack/0A/04-fnd3-test-support-clock-and-reminders-port`.
 

@@ -9,8 +9,8 @@ docs/boundaries.tsv. Edit here, never in the generated files.
 AGENTS = {
     "S": {"model": "haiku", "id": "claude-haiku-5-5", "effort": "low", "reviewer": "sonnet"},
     "M": {"model": "sonnet", "id": "claude-sonnet-5-5", "effort": "medium", "reviewer": "opus"},
-    "L": {"model": "opus", "id": "claude-opus-5-5", "effort": "high", "reviewer": "fable"},
-    "XL": {"model": "fable", "id": "claude-fable-5-2", "effort": "high", "reviewer": "fable + human"},
+    "L": {"model": "opus", "id": "claude-opus-5-5", "effort": "high", "reviewer": "opus (fresh session)"},
+    "XL": {"model": "opus", "id": "claude-opus-5-5", "effort": "max", "reviewer": "2 independent opus reviews + human"},
 }
 
 PHASES = {

@@ -34,7 +34,7 @@ Branch `stack/4A/01-int0-keychain-adapter`, base `master`.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 4A (PR 2 of 5) | L | `opus` (claude-opus-5-5, effort high) | fable | FND3, INT0 |
+| 4A (PR 2 of 5) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | FND3, INT0 |
 
 Branch `stack/4A/02-int1-intelligence-core`, base `stack/4A/01-int0-keychain-adapter`.
 
@@ -62,7 +62,7 @@ Branch `stack/4A/02-int1-intelligence-core`, base `stack/4A/01-int0-keychain-ada
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 4A (PR 3 of 5) | L | `opus` (claude-opus-5-5, effort high) | fable | INT1 |
+| 4A (PR 3 of 5) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | INT1 |
 
 Branch `stack/4A/03-int2-claude-provider`, base `stack/4A/02-int1-intelligence-core`.
 
@@ -110,7 +110,7 @@ Branch `stack/4A/04-int3-on-device-provider`, base `stack/4A/03-int2-claude-prov
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 4A (PR 5 of 5) | XL | `fable` (claude-fable-5-2, effort high) | fable + human | INT1 |
+| 4A (PR 5 of 5) | XL | `opus` (claude-opus-5-5, effort max) | 2 independent opus reviews + human | INT1 |
 
 Branch `stack/4A/05-int4-redaction-and-privacy-controls`, base `stack/4A/04-int3-on-device-provider`.
 
@@ -162,7 +162,7 @@ Branch `stack/4B/01-int5-claude-ingredient-parsing`, base `master`.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 4B (PR 2 of 2) | L | `opus` (claude-opus-5-5, effort high) | fable | INT1, KIT5, KIT1, KIT7 |
+| 4B (PR 2 of 2) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | INT1, KIT5, KIT1, KIT7 |
 
 Branch `stack/4B/02-int6-plan-next-week-dinners`, base `stack/4B/01-int5-claude-ingredient-parsing`.
 

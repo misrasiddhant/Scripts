@@ -37,7 +37,7 @@ Branch `stack/5A/01-inb1-inbox-domain-and-persistence`, base `master`.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 5A (PR 2 of 3) | L | `opus` (claude-opus-5-5, effort high) | fable | INT0, FND3 |
+| 5A (PR 2 of 3) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | INT0, FND3 |
 
 Branch `stack/5A/02-inb2-gmail-provider`, base `stack/5A/01-inb1-inbox-domain-and-persistence`.
 
@@ -64,7 +64,7 @@ Branch `stack/5A/02-inb2-gmail-provider`, base `stack/5A/01-inb1-inbox-domain-an
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 5A (PR 3 of 3) | L | `opus` (claude-opus-5-5, effort high) | fable | INT0, FND3 |
+| 5A (PR 3 of 3) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | INT0, FND3 |
 
 Branch `stack/5A/03-inb3-outlook-provider`, base `stack/5A/02-inb2-gmail-provider`.
 
@@ -140,7 +140,7 @@ Branch `stack/5B/02-inb5-intake-and-filter`, base `stack/5B/01-inb4-fixture-harn
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 5B (PR 3 of 5) | L | `opus` (claude-opus-5-5, effort high) | fable | INB5, INT3, INT2, INT4 |
+| 5B (PR 3 of 5) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | INB5, INT3, INT2, INT4 |
 
 Branch `stack/5B/03-inb6-classify-and-extract`, base `stack/5B/02-inb5-intake-and-filter`.
 
@@ -215,7 +215,7 @@ Starts after: 5A, 5B. PRs in order: INB9.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 5C (PR 1 of 1) | L | `opus` (claude-opus-5-5, effort high) | fable | INB6, INB3 |
+| 5C (PR 1 of 1) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | INB6, INB3 |
 
 Branch `stack/5C/01-inb9-calendar-adapters-and-event-creation`, base `master`.
 

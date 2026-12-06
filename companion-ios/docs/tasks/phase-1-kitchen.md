@@ -68,7 +68,7 @@ Branch `stack/1B/01-kit2-recipe-scaling`, base `master`.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 1B (PR 2 of 3) | L | `opus` (claude-opus-5-5, effort high) | fable | KIT2 |
+| 1B (PR 2 of 3) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | KIT2 |
 
 Branch `stack/1B/02-kit3-ingredient-parser-and-vague-amounts`, base `stack/1B/01-kit2-recipe-scaling`.
 
@@ -183,7 +183,7 @@ Starts after: 0A, 0B, 0C, 1C. PRs in order: KIT7 → KIT8.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 1D (PR 1 of 2) | L | `opus` (claude-opus-5-5, effort high) | fable | KIT5, FND4 |
+| 1D (PR 1 of 2) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | KIT5, FND4 |
 
 Branch `stack/1D/01-kit7-pantry-ledger-and-cooked-deduction`, base `master`.
 
@@ -267,7 +267,7 @@ Branch `stack/1E/01-kit9-shopping-list-builder`, base `master`.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 1E (PR 2 of 2) | L | `opus` (claude-opus-5-5, effort high) | fable | KIT9, FND8 |
+| 1E (PR 2 of 2) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | KIT9, FND8 |
 
 Branch `stack/1E/02-kit10-shopping-sync-with-reminders`, base `stack/1E/01-kit9-shopping-list-builder`.
 

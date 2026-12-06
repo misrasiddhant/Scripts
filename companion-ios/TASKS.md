@@ -10,8 +10,8 @@ One module is one PR. PRs are stacked in the order below; common modules land fi
 |---|---|---|---|---|
 | S | `haiku` (claude-haiku-5-5) | low | sonnet | 8 |
 | M | `sonnet` (claude-sonnet-5-5) | medium | opus | 42 |
-| L | `opus` (claude-opus-5-5) | high | fable | 16 |
-| XL | `fable` (claude-fable-5-2) | high | fable + human | 2 |
+| L | `opus` (claude-opus-5-5) | high | opus (fresh session) | 16 |
+| XL | `opus` (claude-opus-5-5) | max | 2 independent opus reviews + human | 2 |
 
 Total: 68 modules in 23 stacks. How complexity is scored: `docs/AGENTS.md`.
 
@@ -209,7 +209,7 @@ After: 0A
 | 2 | INT1 | Intelligence core | L | opus | FND3, INT0 | C2, C8, C9 |
 | 3 | INT2 | Claude provider | L | opus | INT1 | H5 |
 | 4 | INT3 | On-device provider | M | sonnet | INT1 | C1 |
-| 5 | INT4 | Redaction and privacy controls | XL | fable | INT1 | C3, C4, C5, X2 |
+| 5 | INT4 | Redaction and privacy controls | XL | opus | INT1 | C3, C4, C5, X2 |
 
 ### Stack 4B: Claude kitchen features
 After: 1A, 1B, 1C, 1D, 4A
@@ -282,7 +282,7 @@ After: 3A, 4A
 | # | Module | Task | Cx | Agent | Depends on | Scenarios |
 |---|---|---|---|---|---|---|
 | 1 | AGT0 | Agent domain and persistence | L | opus | TDO0, INT0 | G4, G5 |
-| 2 | AGT1 | Agent policy and approval gates | XL | fable | AGT0 | G3 |
+| 2 | AGT1 | Agent policy and approval gates | XL | opus | AGT0 | G3 |
 | 3 | AGT2 | Agent runner | L | opus | AGT1, INT2 | G4, G5 |
 
 ### Stack 7B: Agent tools and screens

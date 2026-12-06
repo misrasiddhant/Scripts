@@ -10,7 +10,7 @@ Starts after: 0A, 1C, 1D, 1E. PRs in order: SIR0 → SIR1.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 2A (PR 1 of 2) | L | `opus` (claude-opus-5-5, effort high) | fable | KIT5, FND4 |
+| 2A (PR 1 of 2) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | KIT5, FND4 |
 
 Branch `stack/2A/01-sir0-app-intents-foundation`, base `master`.
 

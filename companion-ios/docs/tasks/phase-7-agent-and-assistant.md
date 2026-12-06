@@ -10,7 +10,7 @@ Starts after: 3A, 4A. PRs in order: AGT0 → AGT1 → AGT2.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 7A (PR 1 of 3) | L | `opus` (claude-opus-5-5, effort high) | fable | TDO0, INT0 |
+| 7A (PR 1 of 3) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | TDO0, INT0 |
 
 Branch `stack/7A/01-agt0-agent-domain-and-persistence`, base `master`.
 
@@ -37,7 +37,7 @@ Branch `stack/7A/01-agt0-agent-domain-and-persistence`, base `master`.
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 7A (PR 2 of 3) | XL | `fable` (claude-fable-5-2, effort high) | fable + human | AGT0 |
+| 7A (PR 2 of 3) | XL | `opus` (claude-opus-5-5, effort max) | 2 independent opus reviews + human | AGT0 |
 
 Branch `stack/7A/02-agt1-agent-policy-and-approval-gates`, base `stack/7A/01-agt0-agent-domain-and-persistence`.
 
@@ -64,7 +64,7 @@ Branch `stack/7A/02-agt1-agent-policy-and-approval-gates`, base `stack/7A/01-agt
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 7A (PR 3 of 3) | L | `opus` (claude-opus-5-5, effort high) | fable | AGT1, INT2 |
+| 7A (PR 3 of 3) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | AGT1, INT2 |
 
 Branch `stack/7A/03-agt2-agent-runner`, base `stack/7A/02-agt1-agent-policy-and-approval-gates`.
 
@@ -138,7 +138,7 @@ Branch `stack/7B/02-agt4-agent-proposal-tools`, base `stack/7B/01-agt3-agent-rea
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 7B (PR 3 of 4) | L | `opus` (claude-opus-5-5, effort high) | fable | AGT2, INB2 |
+| 7B (PR 3 of 4) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | AGT2, INB2 |
 
 Branch `stack/7B/03-agt5-gmail-draft-tool-and-approval-flow`, base `stack/7B/02-agt4-agent-proposal-tools`.
 
@@ -191,7 +191,7 @@ Starts after: 0B, 0C, 1D, 2A, 3A, 4A, 5D. PRs in order: AST0 → AST1 → AST2 �
 
 | Stack | Complexity | Agent | Reviewer | Depends on |
 |---|---|---|---|---|
-| 7C (PR 1 of 6) | L | `opus` (claude-opus-5-5, effort high) | fable | SIR0, INT2, INT3 |
+| 7C (PR 1 of 6) | L | `opus` (claude-opus-5-5, effort high) | opus (fresh session) | SIR0, INT2, INT3 |
 
 Branch `stack/7C/01-ast0-assistant-router`, base `master`.
 
