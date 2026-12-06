@@ -12,6 +12,8 @@ id="${1:?Usage: tools/stack/start.sh MODULE_ID (for example FND2)}"
 row="$(awk -F'\t' -v id="$id" '$1 == id' "$tsv")"
 [[ -n "$row" ]] || { echo "Unknown module $id" >&2; exit 2; }
 IFS=$'\t' read -r id stack branch base globs <<<"$row"
+# STACK_ROOT overrides the default branch until the project is merged into it.
+[[ "$base" == "master" ]] && base="${STACK_ROOT:-master}"
 
 if git -C "$project" rev-parse --verify --quiet "$branch^{commit}" >/dev/null; then
   echo "Branch $branch already exists." >&2

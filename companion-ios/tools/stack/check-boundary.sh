@@ -25,6 +25,8 @@ fi
 
 IFS=$'\t' read -r id stack branch default_base globs <<<"$row"
 base="${base:-$default_base}"
+# STACK_ROOT overrides the default branch until the project is merged into it.
+[[ "$base" == "master" ]] && base="${STACK_ROOT:-master}"
 
 base_ref=""
 for candidate in "$base" "origin/$base"; do

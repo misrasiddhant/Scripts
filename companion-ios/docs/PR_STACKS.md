@@ -14,7 +14,7 @@
 
 `stack/<stack>/<position>-<module>-<slug>`, for example `stack/1D/01-kit7-pantry-ledger-and-cooked-deduction`.
 
-- The first PR in a stack has the default branch (`master`) as its base.
+- The first PR in a stack has the default branch (`master`) as its base. Until the project itself is merged into `master`, set `STACK_ROOT=<branch holding the project>` for `start.sh` and `check-boundary.sh`.
 - Every later PR has the previous branch in its stack as its base.
 - `tools/stack/start.sh KIT7` creates the right branch from the right base.
 
