@@ -1,0 +1,64 @@
+# Staged CI workflow (not active). To activate, copy to .github/workflows/ at the repository root.
+# Assumes the checkout root is the companion-ios project root (where Packages/ and tools/ live).
+name: Companion CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build, test, format, layering and boundary
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Check out (PR head, full history for boundary diff)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Select Xcode 26
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "26.0"
+
+      - name: Build and test every package
+        run: |
+          set -euo pipefail
+          for pkg in Packages/*/; do
+            pkg="${pkg%/}"
+            echo "::group::swift build $pkg"
+            swift build --package-path "$pkg"
+            echo "::endgroup::"
+            echo "::group::swift test $pkg"
+            swift test --package-path "$pkg"
+            echo "::endgroup::"
+          done
+
+      - name: Format lint
+        run: swift format lint --strict --recursive Packages
+
+      - name: Generated task docs are up to date
+        run: python3 -I tools/tasks/generate.py --check
+
+      - name: Layering check
+        run: ci/check-layering.sh
+
+      - name: Boundary check (pull requests only)
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          id="$(awk -F'\t' -v b="$HEAD_REF" '$3 == b {print $1}' docs/boundaries.tsv)"
+          if [[ -z "$id" ]]; then
+            echo "No module in docs/boundaries.tsv for branch $HEAD_REF" >&2
+            exit 1
+          fi
+          tools/stack/check-boundary.sh "$id" "origin/$BASE_REF"
